@@ -1,11 +1,14 @@
-name: tugas13-saas-env
+
+name: tugas14-saas-env
+
 channels:
   - conda-forge
   - defaults
+
 dependencies:
   - python=3.11
   - pip
   - pip:
-      - fastapi
-      - uvicorn
-      - python-dotenv
+      - fastapi==0.142.2
+      - uvicorn==0.41.0
+      - python-dotenv==1.2.3
