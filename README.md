@@ -112,3 +112,79 @@ implementasi AWS EC2.
 ## Repository
 
 https://github.com/ghwattimena-source/tugas13-twelve-factor
+
+
+
+## Front-end Development
+
+Front-end dikembangkan menggunakan HTML5, CSS3,
+dan Vanilla JavaScript tanpa framework tambahan.
+
+### Struktur Front-end
+
+    frontend/
+    |-- index.html
+    |-- style.css
+    |-- config.js
+    |-- script.js
+
+### Menjalankan Back-end
+
+Aktifkan virtual environment:
+
+    .\venv\Scripts\Activate.ps1
+
+Jalankan FastAPI:
+
+    python run.py
+
+Back-end tersedia pada:
+
+    http://127.0.0.1:8000
+
+### Menjalankan Front-end
+
+Buka terminal kedua pada folder utama project.
+
+    python -m http.server 5500 --bind 127.0.0.1 --directory frontend
+
+Front-end tersedia pada:
+
+    http://127.0.0.1:5500
+
+### Fitur Front-end
+
+- Responsive web interface.
+- Application overview.
+- Real-time API request melalui Fetch API.
+- Automatic health check setiap 30 detik.
+- API Explorer.
+- JSON response viewer.
+- Copy API response.
+- API documentation link.
+- Error handling.
+- Informasi anggota kelompok.
+
+### Konfigurasi API
+
+Alamat back-end dikonfigurasi melalui:
+
+    frontend/config.js
+
+Development:
+
+    API_BASE_URL: "http://127.0.0.1:8000"
+
+Production:
+
+    API_BASE_URL: "http://BACKEND_PUBLIC_DNS:8000"
+
+### Deployment Front-end
+
+Front-end dipersiapkan untuk deployment menggunakan
+Nginx pada AWS EC2 Ubuntu Server.
+
+Tidak diperlukan Node.js, npm, atau proses build.
+
+Panduan konfigurasi Nginx dan AWS Security Group
+akan dilengkapi pada tahap deployment.

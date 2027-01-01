@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="AWS Deployment - Assignment 14 Kelompok 7">
+
+    <meta name="theme-color" content="#f5f7fb">
+
+    <title>CloudLab | AWS Deployment</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="config.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="#overview" class="brand">
+                <span class="brand-icon">
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7">
+                        <path d="M6 18a5 5 0 1 1 1-9.9
+                                 6 6 0 0 1 11.5 2
+                                 A4 4 0 0 1 18 18Z"/>
+                    </svg>
+                </span>
+
+                <span>CloudLab</span>
+            </a>
+
+            <div class="nav-links">
+                <a href="#overview">Overview</a>
+                <a href="#api">API</a>
+                <a href="#team">Team</a>
+            </div>
+
+            <span class="nav-label">Assignment 14</span>
+
+        </nav>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="container">
+
+        <!-- HERO -->
+
+        <section id="overview" class="hero">
+
+            <p class="eyebrow">
+                CAK3EAB3 — Distributed & Cloud Computing
+            </p>
+
+            <h1>AWS Deployment<span>.</span></h1>
+
+            <p class="hero-description">
+                Implementasi Twelve-Factor App pada Amazon
+                EC2 dengan pemisahan layanan front-end dan
+                back-end.
+            </p>
+
+            <div class="hero-tags">
+                <span>Assignment 14</span>
+                <span>Kelompok 07</span>
+                <span>IF-49-EXT02</span>
+            </div>
+
+        </section>
+
+
+        <!-- SERVICE STATUS -->
+
+        <section class="service-grid">
+
+            <article class="card service-card">
+
+                <div class="service-header">
+
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6">
+                            <rect x="3" y="4"
+                                  width="18" height="13"
+                                  rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
+
+                    <span class="status online">
+                        <span class="status-dot"></span>
+                        Loaded
+                    </span>
+
+                </div>
+
+                <h2>Front-end</h2>
+
+                <p>HTML, CSS dan JavaScript</p>
+
+                <div class="service-detail">
+                    <span>Host</span>
+                    <strong id="frontend-host">—</strong>
+                </div>
+
+                <div class="service-detail">
+                    <span>Web Server</span>
+                    <strong id="frontend-server">—</strong>
+                </div>
+
+            </article>
+
+
+            <article class="card service-card">
+
+                <div class="service-header">
+
+                    <div class="service-icon">
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.6">
+                            <rect x="3" y="3"
+                                  width="18" height="7"
+                                  rx="2"/>
+                            <rect x="3" y="14"
+                                  width="18" height="7"
+                                  rx="2"/>
+                            <path d="M7 6.5h.01M7 17.5h.01"
+                                  stroke-width="3"/>
+                        </svg>
+                    </div>
+
+                    <span id="backend-status"
+                          class="status pending"
+                          role="status">
+                        <span class="status-dot"></span>
+                        <span id="backend-status-text">
+                            Checking
+                        </span>
+                    </span>
+
+                </div>
+
+                <h2>Back-end</h2>
+
+                <p>FastAPI dan Uvicorn</p>
+
+                <div class="service-detail">
+                    <span>Host</span>
+                    <strong id="backend-host">—</strong>
+                </div>
+
+                <div class="service-detail">
+                    <span>API Status</span>
+                    <strong id="health-status">—</strong>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- APPLICATION OVERVIEW -->
+
+        <section class="card application-card">
+
+            <div class="section-header">
+
+                <div>
+                    <p class="section-label">Application</p>
+                    <h2>Application Overview</h2>
+                </div>
+
+                <button id="refresh-button"
+                        class="button button-secondary"
+                        type="button">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+                        <path d="M20 7v5h-5M4 17v-5h5"/>
+                        <path d="M6 8a7 7 0 0 1 12-2l2 6
+                                 M4 12l2 6a7 7 0 0 0 12-2"/>
+                    </svg>
+
+                    <span>Refresh</span>
+
+                </button>
+
+            </div>
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <span>Application Name</span>
+                    <strong id="app-name">—</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Environment</span>
+                    <strong id="app-environment">—</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Version</span>
+                    <strong id="app-version">—</strong>
+                </div>
+
+                <div class="information-item">
+                    <span>Response Time</span>
+                    <strong id="response-time">—</strong>
+                </div>
+
+            </div>
+
+            <div id="message-box"
+                 class="message-box"
+                 role="status">
+
+                <span id="app-message">
+                    Menunggu respons dari back-end...
+                </span>
+
+            </div>
+
+            <p class="last-updated">
+                Terakhir diperbarui:
+                <span id="last-updated">—</span>
+            </p>
+
+        </section>
+
+
+        <!-- API RESPONSE -->
+
+        <section id="api" class="api-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="section-label">Integration</p>
+                    <h2>API Explorer</h2>
+                </div>
+
+                <a id="docs-link"
+                   class="button button-secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    API Documentation ↗
+                </a>
+
+            </div>
+
+            <article class="card api-card">
+
+                <div class="api-toolbar">
+
+                    <div class="endpoint-control">
+
+                        <span class="method">GET</span>
+
+                        <select id="endpoint-select"
+                                aria-label="Pilih endpoint">
+                            <option value="/">/</option>
+                            <option value="/health">
+                                /health
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <button id="request-button"
+                            class="button button-primary"
+                            type="button">
+                        Send Request
+                    </button>
+
+                </div>
+
+                <div class="request-address">
+                    <span>Request URL</span>
+                    <code id="request-url">—</code>
+                </div>
+
+                <div class="response-panel">
+
+                    <div class="response-header">
+
+                        <span>JSON Response</span>
+
+                        <div class="response-actions">
+
+                            <span id="http-status">
+                                Waiting
+                            </span>
+
+                            <button id="copy-button"
+                                    class="copy-button"
+                                    type="button">
+                                Copy
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <pre id="api-response"
+                         tabindex="0"
+                         aria-label="Hasil respons API">Menunggu respons API...</pre>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- SYSTEM ARCHITECTURE -->
+
+        <section class="architecture-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        Infrastructure
+                    </p>
+                    <h2>System Architecture</h2>
+                </div>
+            </div>
+
+            <div class="card architecture-card">
+
+                <div class="architecture-node">
+                    <span class="node-label">01</span>
+                    <h3>Web Browser</h3>
+                    <p>User Interface</p>
+                </div>
+
+                <div class="architecture-arrow"
+                     aria-hidden="true">→</div>
+
+                <div class="architecture-node">
+                    <span class="node-label">02</span>
+                    <h3>Front-end</h3>
+                    <p>Target: EC2 + Nginx</p>
+                </div>
+
+                <div class="architecture-arrow"
+                     aria-hidden="true">→</div>
+
+                <div class="architecture-node">
+                    <span class="node-label">03</span>
+                    <h3>Back-end API</h3>
+                    <p>Target: EC2 + FastAPI</p>
+                </div>
+
+            </div>
+
+            <p class="architecture-caption">
+                Browser memuat halaman dari web server,
+                kemudian JavaScript mengirim request
+                langsung ke API back-end.
+            </p>
+
+        </section>
+
+
+        <!-- TEAM MEMBERS -->
+
+        <section id="team" class="team-section">
+
+            <div class="section-heading">
+                <div>
+                    <p class="section-label">
+                        Our Team
+                    </p>
+                    <h2>Anggota Kelompok 07</h2>
+                </div>
+            </div>
+
+            <div class="team-grid">
+
+                <article class="card member-card">
+                    <div class="avatar">RD</div>
+                    <div>
+                        <h3>Riffqi Dava Sundara</h3>
+                        <p>103012580028</p>
+                    </div>
+                </article>
+
+                <article class="card member-card">
+                    <div class="avatar">MT</div>
+                    <div>
+                        <h3>Maharani Tyasworo</h3>
+                        <p>103012580043</p>
+                    </div>
+                </article>
+
+                <article class="card member-card">
+                    <div class="avatar">RN</div>
+                    <div>
+                        <h3>Rafie Novianto Sudrajat</h3>
+                        <p>103012500133</p>
+                    </div>
+                </article>
+
+                <article class="card member-card">
+                    <div class="avatar">GH</div>
+                    <div>
+                        <h3>Godwin Halley Wattimena</h3>
+                        <p>103012580020</p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            CloudLab — Assignment 14
+        </p>
+
+        <p>
+            Fakultas Informatika · Telkom University
+        </p>
+
+    </footer>
+
+</body>
+</html>
